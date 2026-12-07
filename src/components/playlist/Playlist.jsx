@@ -95,16 +95,15 @@ export default function Playlist() {
           <div>
             <h2 id="playlist-music-title">Let the praise stay with you.</h2>
           </div>
-          <p>Listen again to music from Asher Praise.</p>
+          <p>Listen to the artists joining us for Asher Praise.</p>
         </div>
         <ol className="playlist-tracks">
-          {currentEvent.playlist.tracks.map((song) => <li key={song.artist}>
+          {currentEvent.playlist.tracks.map((song) => <li key={song.src}>
             <span className="playlist-track-artist">{song.artist}</span>
-            <span className="playlist-track-caption">Asher Praise selection</span>
-            <audio controls preload="none" aria-label={`Listen to the Asher Praise selection by ${song.artist}`}>
-              <source src={song.src} type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+            <span className="playlist-track-caption">{song.title}</span>
+            <a className="text-link" href={song.src} target="_blank" rel="noopener noreferrer" aria-label={`${song.title} on ${song.platform} (opens in a new tab)`}>
+              {song.platform} ↗
+            </a>
           </li>)}
         </ol>
       </div>

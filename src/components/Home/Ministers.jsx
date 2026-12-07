@@ -5,7 +5,7 @@ export default function Ministers() {
   useEffect(() => {
     let active = true;
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lineup') === 'preview') import('../../data/lineup.proposed').then(module => {
-      if (active) setPreview(module.proposedMinisters);
+      if (active && module.proposedMinisters.length) setPreview(module.proposedMinisters);
     });
     return () => {
       active = false;

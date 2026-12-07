@@ -56,7 +56,6 @@ export default function Home() {
             <span className="section-label">Memories from our gathering</span>
             <h2>The praise stays with us.</h2>
           </div>
-          <Link className="text-link" to="/gallery">Explore previous editions</Link>
         </div>
         <div className="memory-grid">{archive.photos.map(photo => <figure key={photo.src}>
           <img src={photo.src} alt={photo.alt} width="800" height="1000" loading="lazy" />

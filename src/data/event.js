@@ -1,8 +1,5 @@
 // Update this file when event details, lineup, playlist, or the archive changes.
 const assets = {
-  paulTomisinAudio: new URL('../assets/paultomisinaudio.mp3', import.meta.url).href,
-  yinkaAudio: new URL('../assets/yinkaaudio.mp3', import.meta.url).href,
-  sammyMooreAudio: new URL('../assets/sammoore.mp3', import.meta.url).href,
   partner0: new URL('../assets/partner0.png', import.meta.url).href,
   partner1: new URL('../assets/partner00.png', import.meta.url).href,
   partner2: new URL('../assets/partners000.jpg', import.meta.url).href,
@@ -43,9 +40,15 @@ export const currentEvent = {
   },
   playlist: {
     tracks: [
-      { artist: 'Paul Tomisin', src: assets.paulTomisinAudio },
-      { artist: 'Yinka Alaseyori', src: assets.yinkaAudio },
-      { artist: 'Sammy Moore', src: assets.sammyMooreAudio }
+      { artist: 'Lekan Remilekun Amos', title: 'Breaking News', platform: 'Apple Music', src: 'https://music.apple.com/us/album/breaking-news-single/1799713838' },
+      { artist: 'Favour Ojo', title: '55 Minutes Soaking Worship', platform: 'YouTube', src: 'https://www.youtube.com/watch?v=aIDIG5XjDnw' },
+      { artist: 'Oyinkansola feat. Samson, Kenny Smith and HATTYLOLA', title: 'Goodness of God (spoken word)', platform: 'Audiomack profile', src: 'https://audiomack.com/oyinkansolla-1' },
+      { artist: 'Solomon Mayowa', title: 'Maa Bo (Come to Him)', platform: 'Apple Music', src: 'https://music.apple.com/us/album/maa-bo-come-to-him-single/6829330044' },
+      { artist: 'Tosin Bee', title: 'Songs of Joy', platform: 'YouTube', src: 'https://www.youtube.com/watch?v=9x1jpT2R6WA' },
+      { artist: 'George Oluwafemi Sunday feat. Israel Classic', title: 'Emi Mimo Wole', platform: 'Apple Music', src: 'https://music.apple.com/us/song/1744032887' },
+      { artist: 'Saelem', title: 'Pain Killer', platform: 'YouTube', src: 'https://www.youtube.com/watch?v=taq7u99UBuc' },
+      { artist: 'Judikay', title: 'The Conqueror’s Chant (Agalliao)', platform: 'YouTube', src: 'https://www.youtube.com/watch?v=okduuYtZV_8' },
+      { artist: 'Harjovy', title: 'OTIWO (Live)', platform: 'Apple Music', src: 'https://music.apple.com/us/album/otiwo-live-single/1812319643' }
     ]
   },
   partners: [
@@ -56,7 +59,23 @@ export const currentEvent = {
     { src: assets.partner4, alt: 'Asher Praise event partner' },
     { src: assets.partner5, alt: 'Asher Praise event partner' }
   ],
-  ministers: []
+  ministers: [
+    ['Lekan Remilekun Amos', 'lekan-remilekun-amos.jpeg'],
+    ['Favour Ojo', 'favour-ojo.jpeg'],
+    ['HATTYLOLA', 'hattylola.jpeg'],
+    ['Solomon Mayowa', 'solomon-mayowa.jpeg'],
+    ['Tosin Bee', 'tosin-bee.jpeg'],
+    ['Israel Classic', 'israel-classic.webp'],
+    ['Saelem', 'saelem.jpeg'],
+    ['Judikay', 'judikay.jpeg'],
+    ['Harjovy', 'harjovy.jpeg']
+  ].map(([name, filename]) => ({
+    id: name.toLowerCase().replaceAll(' ', '-'),
+    name,
+    status: 'announced',
+    publicationApproved: true,
+    image: new URL(`../assets/ministers/${filename}`, import.meta.url).href
+  }))
 };
 
 export const site = {
@@ -88,17 +107,17 @@ export const archive = {
   url: 'https://drive.google.com/drive/folders/1z-KL5MZZnRHSel9emznLdSCLVVXoUQtF',
   video: 'https://www.youtube.com/watch?v=M0Vcngki7Cs',
   photos: [{
-    src: '/images/praise.jpg',
-    alt: 'A worshipper with hands raised at a previous Asher Praise Concert',
-    caption: 'Hearts lifted in worship'
+    src: new URL('../assets/homepage/AYAM2053.jpg', import.meta.url).href,
+    alt: 'A singer in white raises one hand under green stage lights',
+    caption: 'A hand raised in praise'
   }, {
-    src: '/images/community.jpg',
-    alt: 'A worshipper holding a programme at a previous Asher Praise Concert',
-    caption: 'The people of Asher Praise'
+    src: new URL('../assets/homepage/AYAM4978.jpg', import.meta.url).href,
+    alt: 'A vocalist sings into a microphone in front of the concert screen',
+    caption: 'A song of worship'
   }, {
-    src: '/images/gathering.jpg',
-    alt: 'A worshipper at a previous Asher Praise Concert',
-    caption: 'A shared heritage of praise'
+    src: new URL('../assets/homepage/AYAM5162.jpg', import.meta.url).href,
+    alt: 'A concertgoer worships with eyes closed among the red seats',
+    caption: 'A moment of prayer'
   }],
   galleryImages: [
     'https://lh3.googleusercontent.com/drive-viewer/AEYmBYTU4HGpevxPFU1uKP5lWF-Pyg13qomE55dP4T9uoZjyWKmu9b4TfY7HeITTjXz4PGAp0ZclPP68WfbyJxBRRmQecXjbsg=s1600',

@@ -35,8 +35,7 @@ export default function Header() {
           }}
         >
           <Link to="/">Home</Link>
-          <a href="/#ministers">Ministers</a>
-          <Link to="/gallery">Gallery</Link>
+          <Link to="/#ministers">Ministers</Link>
           <Link to="/playlist">Playlist & prayer</Link>
           <Link to="/team">Meet the team</Link>
           <Link to="/volunteer">Volunteer</Link>

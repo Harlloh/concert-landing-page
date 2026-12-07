@@ -37,6 +37,6 @@ export default function InitializationGate({
     {!ready && <div className="boot-loader" role="status" aria-label="Loading Asher Praise Concert">
       <img src={site.logo} width="136" height="136" alt="Asher Praise Concert" />
     </div>}
-    <div className={ready ? 'app-content' : 'app-content is-initializing'} aria-hidden={ready ? undefined : true} inert={ready ? undefined : ''}>{children}</div>
+    <div className={ready ? 'app-content' : 'app-content is-initializing'} aria-hidden={ready ? undefined : true} inert={ready ? undefined : ''}>{ready && children}</div>
   </>;
 }

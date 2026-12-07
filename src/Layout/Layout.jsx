@@ -14,7 +14,7 @@ const pageTitles = {
 };
 
 export default function Layout() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useLayoutEffect(() => {
     if (hash) {
@@ -25,7 +25,7 @@ export default function Layout() {
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     const title = pages[pathname]?.title || (pathname === "/"

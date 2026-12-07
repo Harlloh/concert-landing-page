@@ -173,11 +173,11 @@ try {
   assert.equal(posts, 3);
   assert.equal(await page.$eval('#name', el => el.value), '');
   console.log('PASS timer ticks, menu/Escape focus, registration CTA, validation, duplicate protection, failure/pending preservation, confirmed success');
-  await page.goto(origin + '/?lineup=preview#ministers', {
+  await page.goto(origin + '/#ministers', {
     waitUntil: 'networkidle0'
   });
-  await page.waitForSelector('.preview-notice');
-  assert.equal(await page.$$eval('.minister-grid figure', els => els.length), 8);
+  await page.waitForSelector('.minister-grid img');
+  assert.equal(await page.$$eval('.minister-grid figure', els => els.length), 9);
   for (const route of ['/give', '/playlist', '/team', '/gallery']) {
     await page.goto(origin + route, {
       waitUntil: 'networkidle0'
@@ -188,7 +188,7 @@ try {
     assert.ok(await page.$('main'));
   }
   assert.deepEqual(errors, []);
-  console.log('PASS proposed minister review, all existing routes and no runtime errors');
+  console.log('PASS public minister lineup, all existing routes and no runtime errors');
   // A stalled optional asset must not leave the site permanently blocked.
   const stalled = await browser.newPage();
   await stalled.setRequestInterception(true);
